@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — single source of truth. Never hardcode colors
+   inside components; reference these tokens (via Tailwind classes
+   below or var(--token) in custom CSS) instead.
+   ============================================================ */
+@theme {
+  /* Brand palette */
+  --color-charcoal-950: #17140f;
+  --color-charcoal-900: #221e19;
+  --color-charcoal-800: #332f2c; /* base surface (brief) */
+  --color-charcoal-700: #453f39;
+  --color-charcoal-600: #5a534a;
+
+  --color-amber-400: #ffb733;
+  --color-amber-500: #f59a00; /* primary accent (brief) */
+  --color-amber-600: #c97a00;
+  --color-amber-700: #9c5f00;
+
+  --color-cream-50: #fbf7f0;
+  --color-cream-100: #f4ede0; /* warm off-white text (brief) */
+  --color-cream-300: #d9cfbe;
+  --color-cream-500: #a89c87;
+
+  --color-success-500: #4f9d5c;
+  --color-success-100: #e4f3e6;
+  --color-error-500: #e2543f;
+  --color-error-100: #fbe6e2;
+
+  /* Type */
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-charcoal-950);
+  color: var(--color-cream-100);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.crust-divider {
+  display: block;
+  width: 100%;
+  height: 28px;
+  color: var(--color-charcoal-900);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-amber-500);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-amber-500);
+  color: var(--color-charcoal-950);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
